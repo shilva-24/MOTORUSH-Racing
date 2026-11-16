@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .admin-dashboard {
+            min-height: 85vh;
+            padding: 45px 6%;
+            background: #080D12;
+            color: #F4F1EA;
+        }
+
+        .admin-welcome {
+            margin-bottom: 35px;
+        }
+
+        .admin-kicker {
+            color: #00B3B8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .admin-welcome h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(40px, 6vw, 65px);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .admin-welcome h1 span {
+            color: #00B3B8;
+        }
+
+        .admin-welcome p {
+            color: #A9B0B5;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .admin-stat-card {
+            background: #101820;
+            border: 1px solid #26333B;
+            border-radius: 7px;
+            padding: 23px;
+        }
+
+        .admin-stat-card small {
+            color: #A9B0B5;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .admin-stat-card h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 38px;
+            color: #00B3B8;
+            margin-top: 12px;
+        }
+
+        .admin-stat-card p {
+            font-size: 11px;
+            color: #A9B0B5;
+            margin-top: 5px;
+        }
+
+        .admin-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .admin-section-heading h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 30px;
+        }
+
+        .admin-section-heading span {
+            color: #00B3B8;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        .admin-management-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .admin-management-card {
+            background: #101820;
+            border: 1px solid #26333B;
+            border-radius: 7px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .admin-management-card:hover {
+            border-color: #00B3B8;
+            transform: translateY(-4px);
+        }
+
+        .admin-card-number {
+            color: #00B3B8;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .admin-management-card h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 25px;
+            margin: 12px 0;
+        }
+
+        .admin-management-card p {
+            color: #A9B0B5;
+            font-size: 12px;
+            line-height: 1.8;
+            min-height: 45px;
+        }
+
+        .admin-management-card a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00B3B8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .admin-management-card a:hover {
+            color: #F4F1EA;
+        }
+
+        .admin-overview {
+            background: #101820;
+            border: 1px solid #26333B;
+            border-radius: 7px;
+            padding: 28px;
+            margin-bottom: 30px;
+        }
+
+        .admin-overview h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 29px;
+            margin-bottom: 15px;
+        }
+
+        .admin-overview p {
+            color: #A9B0B5;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .admin-account {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: #101820;
+            border: 1px solid #26333B;
+            border-radius: 7px;
+            padding: 24px;
+        }
+
+        .admin-account p {
+            color: #A9B0B5;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .admin-account strong {
+            color: #00B3B8;
+        }
+
+        .admin-logout {
+            background: #E10600;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .admin-logout:hover {
+            background: #B90000;
+        }
+
+        .admin-footer {
+            background: #080D12;
+            border-top: 1px solid #26333B;
+            text-align: center;
+            padding: 22px;
+            color: #A9B0B5;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .admin-management-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .admin-dashboard {
+                padding: 35px 5%;
+            }
+
+            .admin-stats,
+            .admin-management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="./admin-dashboard.html" class="logo">
+                MOTO<span>RUSH</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="./admin-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="./admin-riders.html">Riders</a></li>
+                <li><a href="./admin-teams.html">Teams</a></li>
+                <li><a href="./admin-races.html">Races</a></li>
+                <li><a href="./admin-results.html">Results</a></li>
+                <li><a href="./admin-reports.html">Reports</a></li>
+                <li><a href="./index.html">Visit Website</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main class="admin-dashboard">
+
+        <section class="admin-welcome">
+            <p class="admin-kicker">MOTORUSH ADMINISTRATION</p>
+
+            <h1>
+                CONTROL THE
+                <span>GRID.</span>
+            </h1>
+
+            <p>
+                Welcome to the MotoRush administration panel.
+                Manage website information and monitor your platform.
+            </p>
+        </section>
+
+        <section class="admin-stats">
+
+            <div class="admin-stat-card">
+                <small>TOTAL RIDERS</small>
+                <h2>22</h2>
+                <p>Rider profiles</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <small>TOTAL TEAMS</small>
+                <h2>11</h2>
+                <p>Championship teams</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <small>MANUFACTURERS</small>
+                <h2>5</h2>
+                <p>Racing manufacturers</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <small>REGISTERED CLIENTS</small>
+                <h2 id="totalClients">0</h2>
+                <p>Saved client accounts</p>
+            </div>
+
+        </section>
+
+        <section>
+
+            <div class="admin-section-heading">
+                <h2>WEBSITE MANAGEMENT</h2>
+                <span>ADMIN CONTROL PANEL</span>
+            </div>
+
+            <div class="admin-management-grid">
+
+                <div class="admin-management-card">
+                    <span class="admin-card-number">01</span>
+                    <h3>RIDER MANAGEMENT</h3>
+                    <p>
+                        Manage rider information, profiles,
+                        numbers and team assignments.
+                    </p>
+                    <a href="./admin-riders.html">MANAGE RIDERS →</a>
+                </div>
+
+                <div class="admin-management-card">
+                    <span class="admin-card-number">02</span>
+                    <h3>TEAM MANAGEMENT</h3>
+                    <p>
+                        Manage racing teams, manufacturers,
+                        team descriptions and rider details.
+                    </p>
+                    <a href="./admin-teams.html">MANAGE TEAMS →</a>
+                </div>
+
+                <div class="admin-management-card">
+                    <span class="admin-card-number">03</span>
+                    <h3>RACE MANAGEMENT</h3>
+                    <p>
+                        Manage race information, venues,
+                        dates and championship schedules.
+                    </p>
+                    <a href="./admin-races.html">MANAGE RACES →</a>
+                </div>
+
+                <div class="admin-management-card">
+                    <span class="admin-card-number">04</span>
+                    <h3>CLIENT MANAGEMENT</h3>
+                    <p>
+                        View registered clients and
+                        their account information.
+                    </p>
+                    <a href="./admin-users.html">VIEW CLIENTS →</a>
+                </div>
+
+                <div class="admin-management-card">
+                    <span class="admin-card-number">05</span>
+                    <h3>RESULTS MANAGEMENT</h3>
+                    <p>
+                        Manage race results and
+                        championship information.
+                    </p>
+                    <a href="./admin-results.html">MANAGE RESULTS →</a>
+                </div>
+
+                <div class="admin-management-card">
+                    <span class="admin-card-number">06</span>
+                    <h3>REPORTS & OVERVIEW</h3>
+                    <p>
+                        Review the MotoRush website
+                        statistics and account overview.
+                    </p>
+                    <a href="./admin-reports.html">VIEW REPORTS →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="admin-overview">
+            <h2>ADMINISTRATOR OVERVIEW</h2>
+
+            <p>
+                The MotoRush Admin Dashboard provides a central
+                interface for managing the website's racing
+                information and registered client accounts.
+                Use the management sections to maintain the
+                website's content and keep information organised.
+            </p>
+        </section>
+
+        <section class="admin-account">
+
+            <div>
+                <strong>ADMINISTRATOR ACCOUNT</strong>
+                <p>Admin Preview Mode</p>
+            </div>
+
+            <button
+                type="button"
+                class="admin-logout"
+                onclick="adminLogout()">
+                BACK TO WEBSITE
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer class="admin-footer">
+        <p>© 2026 MotoRush. Student project. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Display registered client count
+        try {
+            const users = JSON.parse(
+                localStorage.getItem("motorushUsers") || "[]"
+            );
+
+            document.getElementById("totalClients").textContent =
+                users.length;
+
+        } catch (error) {
+            document.getElementById("totalClients").textContent = "0";
+        }
+
+        // Return to main website
+        function adminLogout() {
+            window.location.assign("./index.html");
+        }
+    </script>
+
+</body>
+</html>

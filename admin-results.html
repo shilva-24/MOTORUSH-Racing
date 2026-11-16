@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Results | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="admin-dashboard.html" class="admin-logo">
+            MOTO<span>RUSH</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="admin-navigation">
+
+            <a href="admin-dashboard.html" class="admin-nav-link">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="admin-riders.html" class="admin-nav-link">
+                <span class="nav-icon">♟</span> Manage Riders
+            </a>
+
+            <a href="admin-teams.html" class="admin-nav-link">
+                <span class="nav-icon">⚑</span> Manage Teams
+            </a>
+
+            <a href="admin-races.html" class="admin-nav-link">
+                <span class="nav-icon">🏁</span> Manage Races
+            </a>
+
+            <a href="admin-users.html" class="admin-nav-link">
+                <span class="nav-icon">♙</span> Manage Users
+            </a>
+
+            <a href="admin-results.html" class="admin-nav-link active">
+                <span class="nav-icon">🏆</span> Manage Results
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="sidebar-label">WEBSITE</p>
+
+            <a href="index.html" class="admin-nav-link">
+                <span class="nav-icon">↗</span> Visit Website
+            </a>
+
+            <a href="admin-login.html" class="admin-nav-link logout-link">
+                <span class="nav-icon">⇥</span> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div>
+                <p class="admin-topbar-label">MOTORUSH MANAGEMENT</p>
+                <h1>RESULTS <span>MANAGEMENT</span></h1>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-profile-icon">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Control Centre</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- INTRO -->
+        <section class="management-page-intro">
+
+            <div>
+                <p class="dashboard-kicker">CHAMPIONSHIP CONTROL</p>
+                <h2>TRACK THE <span>RACE RESULTS.</span></h2>
+
+                <p>
+                    Add, update, search and manage MotoRush race results
+                    and championship points.
+                </p>
+            </div>
+
+            <a href="admin-dashboard.html" class="management-back-link">
+                ← DASHBOARD
+            </a>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="rider-summary-grid">
+
+            <article class="rider-summary-card">
+                <span>TOTAL RESULTS</span>
+                <strong id="resultTotal">00</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>RACE WINNERS</span>
+                <strong id="winnerTotal">00</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>TOTAL POINTS</span>
+                <strong id="pointsTotal">00</strong>
+            </article>
+
+        </section>
+
+
+        <!-- RESULTS TABLE -->
+        <section class="rider-management-panel">
+
+            <div class="rider-panel-heading">
+
+                <div>
+                    <p class="dashboard-kicker">CHAMPIONSHIP RECORDS</p>
+                    <h2>RACE <span>RESULTS</span></h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="add-rider-button"
+                    id="addResultButton"
+                >
+                    + ADD RESULT
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="rider-table-tools">
+
+                <input
+                    type="search"
+                    id="resultSearch"
+                    placeholder="Search rider, team or Grand Prix..."
+                    aria-label="Search results"
+                >
+
+                <select id="resultRaceFilter" aria-label="Filter by race">
+                    <option value="">All Races</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="rider-table-wrapper">
+
+                <table class="rider-admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>RACE</th>
+                            <th>RIDER</th>
+                            <th>TEAM</th>
+                            <th>POSITION</th>
+                            <th>POINTS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultTableBody">
+                        <!-- Results loaded using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="rider-table-note" id="resultTableNote">
+                Showing race results.
+            </p>
+
+        </section>
+
+
+        <!-- ADD / EDIT RESULT MODAL -->
+        <div class="rider-modal" id="resultModal">
+
+            <div class="rider-modal-content">
+
+                <div class="rider-modal-heading">
+
+                    <div>
+                        <p class="dashboard-kicker">CHAMPIONSHIP INFORMATION</p>
+                        <h2 id="resultModalTitle">ADD <span>RESULT</span></h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close-rider-modal"
+                        id="closeResultModal"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+
+                <form id="resultForm" novalidate>
+
+                    <input type="hidden" id="resultId">
+
+                    <div class="rider-form-grid">
+
+                        <div class="form-field">
+                            <label for="resultRace">Grand Prix</label>
+
+                            <input
+                                type="text"
+                                id="resultRace"
+                                placeholder="Enter Grand Prix name"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="resultRaceError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="resultRider">Rider Name</label>
+
+                            <input
+                                type="text"
+                                id="resultRider"
+                                placeholder="Enter rider name"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="resultRiderError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="resultTeam">Team</label>
+
+                            <input
+                                type="text"
+                                id="resultTeam"
+                                placeholder="Enter team name"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="resultTeamError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="resultPosition">Finishing Position</label>
+
+                            <input
+                                type="number"
+                                id="resultPosition"
+                                placeholder="Enter position"
+                                min="1"
+                                max="30"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="resultPositionError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="resultPoints">Championship Points</label>
+
+                            <input
+                                type="number"
+                                id="resultPoints"
+                                placeholder="Enter points"
+                                min="0"
+                                max="100"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="resultPointsError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="resultDate">Race Date</label>
+
+                            <input
+                                type="date"
+                                id="resultDate"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="resultDateError"></small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="rider-form-actions">
+
+                        <button
+                            type="button"
+                            class="cancel-rider-button"
+                            id="cancelResultButton"
+                        >
+                            CANCEL
+                        </button>
+
+                        <button type="submit" class="save-rider-button">
+                            SAVE RESULT
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-dashboard-footer">
+            <p class="copyright">© 2026 MotoRush. Admin Control Centre.</p>
+            <span>BUILT FOR THE LOVE OF RACING.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="admin-results.js"></script>
+
+</body>
+</html>

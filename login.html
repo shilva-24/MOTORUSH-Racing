@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MotoRush</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #101820;
+            color: #F5F3EB;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .logo span {
+            color: #00B3B8;
+        }
+
+        .main-heading {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #AAB5BA;
+            margin-bottom: 45px;
+            font-size: 14px;
+        }
+
+        .login-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .login-card {
+            background: #080D12;
+            border: 1px solid #263B43;
+            border-radius: 15px;
+            padding: 40px 25px;
+            transition: 0.3s;
+        }
+
+        .login-card:hover {
+            transform: translateY(-8px);
+            border-color: #00B3B8;
+            box-shadow: 0 10px 30px rgba(0, 179, 184, 0.12);
+        }
+
+        .login-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .login-card h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .login-card p {
+            color: #AAB5BA;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .login-btn {
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            background: #00B3B8;
+            color: #080D12;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #F5F3EB;
+            transform: scale(1.03);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 35px;
+            color: #00B3B8;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            color: #F5F3EB;
+        }
+
+        @media (max-width: 600px) {
+            .login-options {
+                grid-template-columns: 1fr;
+            }
+
+            .subtitle {
+                margin-bottom: 25px;
+            }
+
+            .main-heading {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="logo">Moto<span>Rush</span></div>
+
+        <h1 class="main-heading">WELCOME TO MOTORUSH</h1>
+
+        <p class="subtitle">
+            Select your account type to continue
+        </p>
+
+        <div class="login-options">
+
+            <div class="login-card">
+                <div class="login-icon">🏍️</div>
+
+                <h2>Client Login</h2>
+
+                <p>
+                    Explore MotoGP riders, teams, race calendars,
+                    championship standings and the latest racing updates.
+                </p>
+
+                <a href="./client-login.html" class="login-btn">
+                    LOGIN AS CLIENT
+                </a>
+            </div>
+
+            <div class="login-card">
+                <div class="login-icon">🛡️</div>
+
+                <h2>Admin Access</h2>
+
+                <p>
+                    Access the MotoRush administration dashboard
+                    and manage riders, teams, races and website content.
+                </p>
+
+                <button
+                    type="button"
+                    class="login-btn"
+                    onclick="openAdminDashboard()">
+                    ENTER AS ADMIN
+                </button>
+            </div>
+
+        </div>
+
+        <a href="./index.html" class="back-link">
+            ← Back to Home
+        </a>
+
+    </main>
+
+    <script>
+        function openAdminDashboard() {
+            window.location.assign("./admin-dashboard.html");
+        }
+    </script>
+
+</body>
+</html>

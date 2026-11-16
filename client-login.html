@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Login | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MOTO<span>RUSH</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="riders.html">Riders</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="calendar.html">Race Calendar</a></li>
+                <li><a href="standings.html">Standings</a></li>
+                <li><a href="client-register.html" class="login-link">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- LOGIN SECTION -->
+    <main class="auth-section">
+
+        <!-- LEFT VISUAL -->
+        <section class="auth-visual">
+            <div class="auth-visual-content">
+
+                <p class="auth-kicker">YOUR RACING WORLD AWAITS</p>
+
+                <h1>BACK IN<br><span>THE GAME.</span></h1>
+
+                <p>
+                    Sign in to your MotoRush account and stay connected
+                    with the riders, teams and moments that make
+                    MotoGP unforgettable.
+                </p>
+
+                <div class="auth-visual-footer">
+                    <span>FEEL THE SPEED.</span>
+                    <span>LIVE THE RACE.</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- RIGHT LOGIN FORM -->
+        <section class="auth-form-area">
+
+            <div class="auth-form-container">
+
+                <a href="index.html" class="auth-back-link">
+                    ← BACK TO HOME
+                </a>
+
+                <p class="auth-kicker">WELCOME BACK</p>
+
+                <h2>ENTER THE <span>GRID.</span></h2>
+
+                <p class="auth-description">
+                    Sign in to continue your MotoRush experience.
+                </p>
+
+
+                <form id="clientLoginForm" class="auth-form" novalidate>
+
+                    <!-- EMAIL -->
+                    <div class="form-field">
+                        <label for="loginEmail">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <small class="error-message" id="loginEmailError"></small>
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="form-field">
+                        <label for="loginPassword">Password</label>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <small class="error-message" id="loginPasswordError"></small>
+                    </div>
+
+
+                    <!-- REMEMBER ME -->
+                    <div class="login-options">
+
+                        <div class="auth-checkbox">
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                                name="rememberMe"
+                            >
+
+                            <label for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+
+                        <a href="#" class="forgot-password">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- LOGIN STATUS -->
+                    <p id="loginMessage" role="status" aria-live="polite"></p>
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="auth-submit-button">
+                        SIGN IN
+                    </button>
+
+
+                    <!-- REGISTER LINK -->
+                    <p class="auth-switch">
+                        Don't have an account?
+                        <a href="client-register.html">Create Account</a>
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+        <p class="copyright">
+            © 2026 MotoRush. Student project. All rights reserved.
+        </p>
+    </footer>
+
+
+    <script src="validation.js"></script>
+
+</body>
+</html>

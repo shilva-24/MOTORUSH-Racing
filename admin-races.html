@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Races | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="admin-dashboard.html" class="admin-logo">
+            MOTO<span>RUSH</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="admin-riders.html" class="admin-nav-link">
+                <span class="nav-icon">♟</span> Manage Riders
+            </a>
+
+            <a href="admin-teams.html" class="admin-nav-link">
+                <span class="nav-icon">⚑</span> Manage Teams
+            </a>
+
+            <a href="admin-races.html" class="admin-nav-link active">
+                <span class="nav-icon">🏁</span> Manage Races
+            </a>
+
+            <a href="admin-users.html" class="admin-nav-link">
+                <span class="nav-icon">♙</span> Manage Users
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="sidebar-label">WEBSITE</p>
+
+            <a href="index.html" class="admin-nav-link">
+                <span class="nav-icon">↗</span> Visit Website
+            </a>
+
+            <a href="admin-login.html" class="admin-nav-link logout-link">
+                <span class="nav-icon">⇥</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-topbar-label">MOTORUSH MANAGEMENT</p>
+                <h1>RACE <span>MANAGEMENT</span></h1>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-profile-icon">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Control Centre</small>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="management-page-intro">
+            <div>
+                <p class="dashboard-kicker">SEASON CALENDAR</p>
+                <h2>MANAGE THE <span>RACE WEEKENDS.</span></h2>
+                <p>
+                    Add, update, search and manage MotoGP race calendar records.
+                </p>
+            </div>
+
+            <a href="admin-dashboard.html" class="management-back-link">
+                ← DASHBOARD
+            </a>
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="rider-summary-grid">
+
+            <article class="rider-summary-card">
+                <span>TOTAL ROUNDS</span>
+                <strong id="raceTotal">22</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>COMPLETED RACES</span>
+                <strong id="completedRaceTotal">00</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>UPCOMING RACES</span>
+                <strong id="upcomingRaceTotal">00</strong>
+            </article>
+
+        </section>
+
+
+        <!-- RACE TABLE -->
+        <section class="rider-management-panel">
+
+            <div class="rider-panel-heading">
+                <div>
+                    <p class="dashboard-kicker">DATABASE RECORDS</p>
+                    <h2>RACE <span>CALENDAR</span></h2>
+                </div>
+
+                <button type="button" class="add-rider-button" id="addRaceButton">
+                    + ADD NEW RACE
+                </button>
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="rider-table-tools">
+
+                <input
+                    type="search"
+                    id="raceSearch"
+                    placeholder="Search by race, country or circuit..."
+                    aria-label="Search races"
+                >
+
+                <select id="raceStatusFilter" aria-label="Filter by race status">
+                    <option value="">All Race Status</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Upcoming">Upcoming</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="rider-table-wrapper">
+
+                <table class="rider-admin-table race-admin-table">
+                    <thead>
+                        <tr>
+                            <th>ROUND</th>
+                            <th>GRAND PRIX</th>
+                            <th>COUNTRY</th>
+                            <th>CIRCUIT</th>
+                            <th>RACE DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="raceTableBody">
+                        <!-- JavaScript loads race records here -->
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p class="rider-table-note" id="raceTableNote">
+                Showing race records.
+            </p>
+
+        </section>
+
+
+        <!-- ADD / EDIT RACE MODAL -->
+        <div class="rider-modal" id="raceModal">
+
+            <div class="rider-modal-content">
+
+                <div class="rider-modal-heading">
+                    <div>
+                        <p class="dashboard-kicker">RACE INFORMATION</p>
+                        <h2 id="raceModalTitle">ADD NEW <span>RACE</span></h2>
+                    </div>
+
+                    <button type="button" class="close-rider-modal" id="closeRaceModal">
+                        &times;
+                    </button>
+                </div>
+
+
+                <form id="raceForm" novalidate>
+
+                    <input type="hidden" id="raceId">
+
+                    <div class="rider-form-grid">
+
+                        <div class="form-field">
+                            <label for="raceRound">Round Number</label>
+                            <input
+                                type="number"
+                                id="raceRound"
+                                min="1"
+                                max="99"
+                                placeholder="Enter round number"
+                                required
+                            >
+                            <small class="rider-field-error" id="raceRoundError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="raceName">Grand Prix Name</label>
+                            <input
+                                type="text"
+                                id="raceName"
+                                placeholder="Example: Italian Grand Prix"
+                                required
+                            >
+                            <small class="rider-field-error" id="raceNameError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="raceCountry">Country</label>
+                            <input
+                                type="text"
+                                id="raceCountry"
+                                placeholder="Enter country"
+                                required
+                            >
+                            <small class="rider-field-error" id="raceCountryError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="raceCircuit">Circuit</label>
+                            <input
+                                type="text"
+                                id="raceCircuit"
+                                placeholder="Enter circuit name"
+                                required
+                            >
+                            <small class="rider-field-error" id="raceCircuitError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="raceDate">Race Date</label>
+                            <input
+                                type="date"
+                                id="raceDate"
+                                required
+                            >
+                            <small class="rider-field-error" id="raceDateError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="raceStatus">Race Status</label>
+                            <select id="raceStatus" required>
+                                <option value="">Select status</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Upcoming">Upcoming</option>
+                            </select>
+                            <small class="rider-field-error" id="raceStatusError"></small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="rider-form-actions">
+                        <button type="button" class="cancel-rider-button" id="cancelRaceButton">
+                            CANCEL
+                        </button>
+
+                        <button type="submit" class="save-rider-button">
+                            SAVE RACE
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <footer class="admin-dashboard-footer">
+            <p class="copyright">© 2026 MotoRush. Admin Control Centre.</p>
+            <span>BUILT FOR THE LOVE OF RACING.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="admin-races.js"></script>
+
+</body>
+</html>

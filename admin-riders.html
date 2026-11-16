@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Riders | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="admin-dashboard.html" class="admin-logo">
+            MOTO<span>RUSH</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="admin-navigation">
+            <a href="admin-dashboard.html" class="admin-nav-link">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="admin-riders.html" class="admin-nav-link active">
+                <span class="nav-icon">♟</span> Manage Riders
+            </a>
+
+            <a href="admin-teams.html" class="admin-nav-link">
+                <span class="nav-icon">⚑</span> Manage Teams
+            </a>
+
+            <a href="admin-races.html" class="admin-nav-link">
+                <span class="nav-icon">🏁</span> Manage Races
+            </a>
+
+            <a href="admin-users.html" class="admin-nav-link">
+                <span class="nav-icon">♙</span> Manage Users
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="sidebar-label">WEBSITE</p>
+
+            <a href="index.html" class="admin-nav-link">
+                <span class="nav-icon">↗</span> Visit Website
+            </a>
+
+            <a href="admin-login.html" class="admin-nav-link logout-link">
+                <span class="nav-icon">⇥</span> Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+            <div>
+                <p class="admin-topbar-label">MOTORUSH MANAGEMENT</p>
+                <h1>RIDER <span>MANAGEMENT</span></h1>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-profile-icon">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Control Centre</small>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="management-page-intro">
+            <div>
+                <p class="dashboard-kicker">RIDER DIRECTORY</p>
+                <h2>MANAGE THE <span>GRID.</span></h2>
+                <p>
+                    Add, update, search and manage MotoGP rider information.
+                </p>
+            </div>
+
+            <a href="admin-dashboard.html" class="management-back-link">
+                ← DASHBOARD
+            </a>
+        </section>
+
+
+        <!-- SUMMARY -->
+        <section class="rider-summary-grid">
+
+            <article class="rider-summary-card">
+                <span>TOTAL RIDERS</span>
+                <strong id="riderTotal">08</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>MANUFACTURERS</span>
+                <strong id="manufacturerTotal">05</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>SEASON</span>
+                <strong>2026</strong>
+            </article>
+
+        </section>
+
+
+        <!-- RIDER TABLE -->
+        <section class="rider-management-panel">
+
+            <div class="rider-panel-heading">
+                <div>
+                    <p class="dashboard-kicker">DATABASE RECORDS</p>
+                    <h2>RIDER <span>DIRECTORY</span></h2>
+                </div>
+
+                <button type="button" class="add-rider-button" id="addRiderButton">
+                    + ADD NEW RIDER
+                </button>
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="rider-table-tools">
+                <input
+                    type="search"
+                    id="riderSearch"
+                    placeholder="Search by rider name, number or team..."
+                    aria-label="Search riders"
+                >
+
+                <select id="teamFilter" aria-label="Filter by manufacturer">
+                    <option value="">All Manufacturers</option>
+                    <option value="Ducati">Ducati</option>
+                    <option value="Aprilia">Aprilia</option>
+                    <option value="KTM">KTM</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Yamaha">Yamaha</option>
+                </select>
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="rider-table-wrapper">
+
+                <table class="rider-admin-table">
+                    <thead>
+                        <tr>
+                            <th>NO.</th>
+                            <th>RIDER NAME</th>
+                            <th>RIDER NUMBER</th>
+                            <th>TEAM</th>
+                            <th>MANUFACTURER</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="riderTableBody">
+                        <!-- JavaScript loads rider records here -->
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p class="rider-table-note" id="riderTableNote">
+                Showing rider records.
+            </p>
+
+        </section>
+
+
+        <!-- ADD / EDIT RIDER MODAL -->
+        <div class="rider-modal" id="riderModal">
+
+            <div class="rider-modal-content">
+
+                <div class="rider-modal-heading">
+                    <div>
+                        <p class="dashboard-kicker">RIDER INFORMATION</p>
+                        <h2 id="riderModalTitle">ADD NEW <span>RIDER</span></h2>
+                    </div>
+
+                    <button type="button" class="close-rider-modal" id="closeRiderModal">
+                        &times;
+                    </button>
+                </div>
+
+
+                <form id="riderForm" novalidate>
+
+                    <input type="hidden" id="riderId">
+
+                    <div class="rider-form-grid">
+
+                        <div class="form-field">
+                            <label for="riderName">Rider Name</label>
+                            <input
+                                type="text"
+                                id="riderName"
+                                placeholder="Enter rider name"
+                                required
+                            >
+                            <small class="rider-field-error" id="riderNameError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="riderNumber">Rider Number</label>
+                            <input
+                                type="number"
+                                id="riderNumber"
+                                placeholder="Enter rider number"
+                                min="0"
+                                max="99"
+                                required
+                            >
+                            <small class="rider-field-error" id="riderNumberError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="riderTeam">Team Name</label>
+                            <input
+                                type="text"
+                                id="riderTeam"
+                                placeholder="Enter team name"
+                                required
+                            >
+                            <small class="rider-field-error" id="riderTeamError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="riderManufacturer">Manufacturer</label>
+                            <select id="riderManufacturer" required>
+                                <option value="">Select manufacturer</option>
+                                <option value="Ducati">Ducati</option>
+                                <option value="Aprilia">Aprilia</option>
+                                <option value="KTM">KTM</option>
+                                <option value="Honda">Honda</option>
+                                <option value="Yamaha">Yamaha</option>
+                            </select>
+                            <small class="rider-field-error" id="riderManufacturerError"></small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="rider-form-actions">
+                        <button type="button" class="cancel-rider-button" id="cancelRiderButton">
+                            CANCEL
+                        </button>
+
+                        <button type="submit" class="save-rider-button">
+                            SAVE RIDER
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <footer class="admin-dashboard-footer">
+            <p class="copyright">© 2026 MotoRush. Admin Control Centre.</p>
+            <span>BUILT FOR THE LOVE OF RACING.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

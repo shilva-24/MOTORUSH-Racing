@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #080D12;
+            color: #F4F1EA;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* NAVBAR */
+
+        .header {
+            width: 100%;
+            background: #080D12;
+            border-bottom: 1px solid rgba(0,179,184,0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .navbar {
+            width: 84%;
+            max-width: 1350px;
+            min-height: 80px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 30px;
+            font-weight: 900;
+            color: #F4F1EA;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #00B3B8;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: #A7B0B5;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #00B3B8;
+        }
+
+        .nav-links .login-link {
+            border: 1px solid #00B3B8;
+            padding: 10px 17px;
+            border-radius: 3px;
+            color: #00B3B8;
+        }
+
+        .nav-links .login-link:hover {
+            background: #00B3B8;
+            color: #080D12;
+        }
+
+
+        /* TEAMS HERO */
+
+        .teams-hero {
+            min-height: 390px;
+            padding: 100px 8% 75px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(110deg, rgba(8,13,18,0.98), rgba(16,24,32,0.88)),
+                #101820;
+            border-bottom: 1px solid rgba(0,179,184,0.25);
+        }
+
+        .teams-hero::after {
+            content: "TEAMS";
+            position: absolute;
+            right: 5%;
+            bottom: -35px;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(130px, 22vw, 290px);
+            font-weight: 900;
+            color: rgba(255,255,255,0.025);
+            pointer-events: none;
+        }
+
+        .teams-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 750px;
+        }
+
+        .teams-kicker {
+            color: #00B3B8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .teams-hero h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(55px, 8vw, 100px);
+            line-height: 0.9;
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .teams-hero h1 span {
+            color: #00B3B8;
+        }
+
+        .teams-hero-content > p:not(.teams-kicker) {
+            max-width: 600px;
+            color: #A7B0B5;
+            font-size: 13px;
+            line-height: 1.9;
+            margin: 25px 0;
+        }
+
+        .teams-button {
+            display: inline-block;
+            background: #00B3B8;
+            color: #080D12;
+            text-decoration: none;
+            padding: 15px 24px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .teams-button:hover {
+            background: #F4F1EA;
+            transform: translateY(-3px);
+        }
+
+
+        /* SEASON OVERVIEW */
+
+        .season-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            width: 84%;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 38px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .season-stat {
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .season-stat:last-child {
+            border-right: none;
+        }
+
+        .season-stat h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #00B3B8;
+            margin: 0;
+        }
+
+        .season-stat p {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #A7B0B5;
+            margin: 5px 0 0;
+        }
+
+
+        /* TEAM SECTION */
+
+        .teams-section {
+            width: 84%;
+            max-width: 1350px;
+            margin: 75px auto;
+        }
+
+        .teams-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            color: #00B3B8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 0 0 10px;
+        }
+
+        .teams-heading h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(35px, 5vw, 55px);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .teams-heading h2 span {
+            color: #00B3B8;
+        }
+
+        .teams-note {
+            color: #A7B0B5;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+
+        /* TEAM GRID */
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .team-card {
+            --team-color: #00B3B8;
+            background: #101820;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--team-color);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+        }
+
+        .team-top {
+            min-height: 170px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            background:
+                linear-gradient(
+                    110deg,
+                    color-mix(in srgb, var(--team-color) 24%, #101820),
+                    #101820 78%
+                );
+            border-bottom: 3px solid var(--team-color);
+        }
+
+        .team-logo {
+            width: 105px;
+            height: 105px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #080D12;
+            border: 2px solid var(--team-color);
+            border-radius: 50%;
+            color: var(--team-color);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            box-shadow: 0 0 22px color-mix(in srgb, var(--team-color) 22%, transparent);
+        }
+
+        .team-title {
+            min-width: 0;
+        }
+
+        .team-title span {
+            color: var(--team-color);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .team-title h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 29px;
+            line-height: 1.05;
+            font-weight: 800;
+            margin: 8px 0;
+            text-transform: uppercase;
+        }
+
+        .team-title p {
+            color: #A7B0B5;
+            font-size: 11px;
+            margin: 0;
+        }
+
+
+        /* TEAM DESCRIPTION */
+
+        .team-description {
+            padding: 22px 25px 15px;
+            color: #B8C0C4;
+            font-size: 12px;
+            line-height: 1.9;
+            min-height: 95px;
+        }
+
+
+        /* RIDERS */
+
+        .rider-heading {
+            margin: 5px 25px 13px;
+            color: var(--team-color);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .team-riders {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 0 25px 25px;
+        }
+
+        .team-rider {
+            background: #080D12;
+            border-left: 3px solid var(--team-color);
+            padding: 14px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .team-rider:hover {
+            background: #17232D;
+        }
+
+        .rider-number {
+            display: block;
+            color: var(--team-color);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 29px;
+            font-weight: 900;
+        }
+
+        .rider-name {
+            display: block;
+            color: #F4F1EA;
+            font-size: 11px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .rider-country {
+            display: block;
+            color: #A7B0B5;
+            font-size: 9px;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+
+        /* TEAM FOOTER */
+
+        .team-footer {
+            padding: 13px 25px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #A7B0B5;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .team-footer strong {
+            color: var(--team-color);
+            font-size: 11px;
+        }
+
+
+        /* BOTTOM BANNER */
+
+        .teams-banner {
+            margin-top: 90px;
+            padding: 75px 8%;
+            text-align: center;
+            background:
+                linear-gradient(110deg, rgba(8,13,18,0.95), rgba(16,24,32,0.95));
+            border-top: 1px solid rgba(0,179,184,0.25);
+            border-bottom: 1px solid rgba(0,179,184,0.25);
+        }
+
+        .teams-banner p {
+            color: #00B3B8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+
+        .teams-banner h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(42px, 7vw, 75px);
+            font-weight: 900;
+            margin: 12px 0 0;
+        }
+
+        .teams-banner h2 span {
+            color: #00B3B8;
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+            background: #060A0E;
+            padding: 45px 8% 20px;
+        }
+
+        .footer-content {
+            max-width: 1350px;
+            margin: auto;
+        }
+
+        .footer-content p {
+            color: #A7B0B5;
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 400px;
+        }
+
+        .footer-bottom {
+            max-width: 1350px;
+            margin: 30px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .copyright {
+            color: #77838A;
+            font-size: 10px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .navbar {
+                width: 90%;
+                flex-direction: column;
+                justify-content: center;
+                padding: 18px 0;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .teams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teams-section {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .teams-hero {
+                min-height: 340px;
+                padding: 75px 6% 55px;
+            }
+
+            .season-overview {
+                width: 92%;
+                padding: 25px 0;
+            }
+
+            .season-stat h2 {
+                font-size: 37px;
+            }
+
+            .season-stat p {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .teams-section {
+                margin: 55px auto;
+            }
+
+            .teams-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .team-top {
+                gap: 15px;
+                padding: 18px;
+                min-height: 145px;
+            }
+
+            .team-logo {
+                width: 78px;
+                height: 78px;
+                font-size: 27px;
+            }
+
+            .team-title h2 {
+                font-size: 23px;
+            }
+
+            .team-title span {
+                font-size: 8px;
+            }
+
+            .team-description {
+                padding: 18px 16px 12px;
+                min-height: auto;
+            }
+
+            .rider-heading {
+                margin-left: 16px;
+            }
+
+            .team-riders {
+                padding: 0 16px 18px;
+                gap: 8px;
+            }
+
+            .team-rider {
+                padding: 11px;
+            }
+
+            .rider-name {
+                font-size: 10px;
+            }
+
+            .team-footer {
+                padding: 12px 16px;
+            }
+
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .team-top {
+                gap: 10px;
+                padding: 14px;
+            }
+
+            .team-logo {
+                width: 65px;
+                height: 65px;
+                font-size: 23px;
+            }
+
+            .team-title h2 {
+                font-size: 20px;
+            }
+
+            .team-riders {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MOTO<span>RUSH</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="riders.html">Riders</a></li>
+                <li><a href="teams.html" class="active">Teams</a></li>
+                <li><a href="calendar.html">Race Calendar</a></li>
+                <li><a href="standings.html">Standings</a></li>
+                <li><a href="client-login.html" class="login-link">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- TEAMS HERO -->
+
+    <section class="teams-hero">
+        <div class="teams-hero-content">
+            <p class="teams-kicker">THE 2026 WORLD CHAMPIONSHIP</p>
+
+            <h1>BUILT TO<br><span>COMPETE.</span></h1>
+
+            <p>
+                Meet the teams behind the speed, technology and competition
+                of MotoGP. Discover their manufacturers, racing identities
+                and championship riders.
+            </p>
+
+            <a href="#championship-teams" class="teams-button">
+                EXPLORE THE TEAMS
+            </a>
+        </div>
+    </section>
+
+
+    <!-- SEASON OVERVIEW -->
+
+    <section class="season-overview">
+
+        <div class="season-stat">
+            <h2>11</h2>
+            <p>CHAMPIONSHIP TEAMS</p>
+        </div>
+
+        <div class="season-stat">
+            <h2>22</h2>
+            <p>RACE RIDERS</p>
+        </div>
+
+        <div class="season-stat">
+            <h2>5</h2>
+            <p>MANUFACTURERS</p>
+        </div>
+
+    </section>
+
+
+    <!-- CHAMPIONSHIP TEAMS -->
+
+    <main class="teams-section" id="championship-teams">
+
+        <div class="teams-heading">
+            <div>
+                <p class="section-label">MEET THE GRID</p>
+                <h2>CHAMPIONSHIP <span>TEAMS</span></h2>
+            </div>
+
+            <p class="teams-note">
+                Explore the teams and their racing line-ups.
+                <br>2026 MotoGP Season
+            </p>
+        </div>
+
+
+        <div class="teams-grid">
+
+
+            <!-- DUCATI LENOVO -->
+
+            <article class="team-card" style="--team-color:#D71920;">
+
+                <div class="team-top">
+                    <div class="team-logo">D</div>
+
+                    <div class="team-title">
+                        <span>Italian Manufacturer</span>
+                        <h2>Ducati Lenovo Team</h2>
+                        <p>Manufacturer: Ducati</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Ducati Lenovo Team is known for its powerful Desmosedici
+                    machinery, advanced engineering and strong presence
+                    at the front of MotoGP competition.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#93</span>
+                        <span class="rider-name">Marc Marquez</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#63</span>
+                        <span class="rider-name">Francesco Bagnaia</span>
+                        <span class="rider-country">Italy</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>DUCATI</strong>
+                </div>
+
+            </article>
+
+
+            <!-- APRILIA -->
+
+            <article class="team-card" style="--team-color:#B71927;">
+
+                <div class="team-top">
+                    <div class="team-logo">A</div>
+
+                    <div class="team-title">
+                        <span>Italian Manufacturer</span>
+                        <h2>Aprilia Racing</h2>
+                        <p>Manufacturer: Aprilia</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Aprilia Racing combines Italian racing heritage with
+                    aerodynamic innovation and precision engineering
+                    to compete at the highest level.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#72</span>
+                        <span class="rider-name">Marco Bezzecchi</span>
+                        <span class="rider-country">Italy</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#89</span>
+                        <span class="rider-name">Jorge Martin</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>APRILIA</strong>
+                </div>
+
+            </article>
+
+
+            <!-- KTM FACTORY -->
+
+            <article class="team-card" style="--team-color:#E65B18;">
+
+                <div class="team-top">
+                    <div class="team-logo">KTM</div>
+
+                    <div class="team-title">
+                        <span>Austrian Manufacturer</span>
+                        <h2>Red Bull KTM Factory Racing</h2>
+                        <p>Manufacturer: KTM</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    KTM Factory Racing brings an aggressive racing spirit,
+                    bold engineering and a strong focus on performance
+                    to the MotoGP grid.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#37</span>
+                        <span class="rider-name">Pedro Acosta</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#33</span>
+                        <span class="rider-name">Brad Binder</span>
+                        <span class="rider-country">South Africa</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>KTM</strong>
+                </div>
+
+            </article>
+
+
+            <!-- HONDA HRC -->
+
+            <article class="team-card" style="--team-color:#C8102E;">
+
+                <div class="team-top">
+                    <div class="team-logo">HRC</div>
+
+                    <div class="team-title">
+                        <span>Japanese Manufacturer</span>
+                        <h2>Honda HRC Castrol</h2>
+                        <p>Manufacturer: Honda</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Honda HRC carries a celebrated racing legacy,
+                    supported by Japanese engineering, technical
+                    development and a championship-winning history.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#36</span>
+                        <span class="rider-name">Joan Mir</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#10</span>
+                        <span class="rider-name">Luca Marini</span>
+                        <span class="rider-country">Italy</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>HONDA</strong>
+                </div>
+
+            </article>
+
+
+            <!-- YAMAHA FACTORY -->
+
+            <article class="team-card" style="--team-color:#0076B9;">
+
+                <div class="team-top">
+                    <div class="team-logo">Y</div>
+
+                    <div class="team-title">
+                        <span>Japanese Manufacturer</span>
+                        <h2>Monster Energy Yamaha</h2>
+                        <p>Manufacturer: Yamaha</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Yamaha is recognised for its racing heritage and
+                    precision handling, with a continued commitment
+                    to developing competitive MotoGP technology.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#20</span>
+                        <span class="rider-name">Fabio Quartararo</span>
+                        <span class="rider-country">France</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#42</span>
+                        <span class="rider-name">Alex Rins</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>YAMAHA</strong>
+                </div>
+
+            </article>
+
+
+            <!-- GRESINI -->
+
+            <article class="team-card" style="--team-color:#168BCB;">
+
+                <div class="team-top">
+                    <div class="team-logo">GR</div>
+
+                    <div class="team-title">
+                        <span>Independent Team</span>
+                        <h2>BK8 Gresini Racing</h2>
+                        <p>Manufacturer: Ducati</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Gresini Racing is an independent team with a
+                    distinctive identity, passionate racing culture
+                    and a strong record of competing against factory teams.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#73</span>
+                        <span class="rider-name">Alex Marquez</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#54</span>
+                        <span class="rider-name">Fermin Aldeguer</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>GRESINI</strong>
+                </div>
+
+            </article>
+
+
+            <!-- VR46 -->
+
+            <article class="team-card" style="--team-color:#F5D900;">
+
+                <div class="team-top">
+                    <div class="team-logo">46</div>
+
+                    <div class="team-title">
+                        <span>Independent Team</span>
+                        <h2>Pertamina Enduro VR46</h2>
+                        <p>Manufacturer: Ducati</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    VR46 Racing Team brings a distinctive identity
+                    to MotoGP, combining young talent, racing ambition
+                    and a strong connection with motorcycle culture.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#49</span>
+                        <span class="rider-name">Fabio Di Giannantonio</span>
+                        <span class="rider-country">Italy</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#21</span>
+                        <span class="rider-name">Franco Morbidelli</span>
+                        <span class="rider-country">Italy</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>VR46</strong>
+                </div>
+
+            </article>
+
+
+            <!-- KTM TECH3 -->
+
+            <article class="team-card" style="--team-color:#E65B18;">
+
+                <div class="team-top">
+                    <div class="team-logo">T3</div>
+
+                    <div class="team-title">
+                        <span>Independent Team</span>
+                        <h2>Red Bull KTM Tech3</h2>
+                        <p>Manufacturer: KTM</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Tech3 is an experienced racing organisation
+                    competing with KTM machinery, combining technical
+                    expertise and a determined competitive approach.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#12</span>
+                        <span class="rider-name">Maverick Vinales</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#23</span>
+                        <span class="rider-name">Enea Bastianini</span>
+                        <span class="rider-country">Italy</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>TECH3</strong>
+                </div>
+
+            </article>
+
+
+            <!-- LCR HONDA -->
+
+            <article class="team-card" style="--team-color:#C8102E;">
+
+                <div class="team-top">
+                    <div class="team-logo">LCR</div>
+
+                    <div class="team-title">
+                        <span>Independent Team</span>
+                        <h2>LCR Honda</h2>
+                        <p>Manufacturer: Honda</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    LCR Honda is known for its focused racing operation,
+                    technical collaboration with Honda and its
+                    consistent presence in premier-class competition.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#5</span>
+                        <span class="rider-name">Johann Zarco</span>
+                        <span class="rider-country">France</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#11</span>
+                        <span class="rider-name">Diogo Moreira</span>
+                        <span class="rider-country">Brazil</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>LCR</strong>
+                </div>
+
+            </article>
+
+
+            <!-- PRAMAC -->
+
+            <article class="team-card" style="--team-color:#0076B9;">
+
+                <div class="team-top">
+                    <div class="team-logo">P</div>
+
+                    <div class="team-title">
+                        <span>Independent Team</span>
+                        <h2>Prima Pramac Yamaha</h2>
+                        <p>Manufacturer: Yamaha</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Pramac brings years of premier-class experience
+                    and a competitive racing approach, now working
+                    with Yamaha machinery on the MotoGP grid.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#7</span>
+                        <span class="rider-name">Toprak Razgatlioglu</span>
+                        <span class="rider-country">Turkey</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#43</span>
+                        <span class="rider-name">Jack Miller</span>
+                        <span class="rider-country">Australia</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>PRAMAC</strong>
+                </div>
+
+            </article>
+
+
+            <!-- TRACKHOUSE -->
+
+            <article class="team-card" style="--team-color:#174A8B;">
+
+                <div class="team-top">
+                    <div class="team-logo">TH</div>
+
+                    <div class="team-title">
+                        <span>Independent Team</span>
+                        <h2>Trackhouse MotoGP Team</h2>
+                        <p>Manufacturer: Aprilia</p>
+                    </div>
+                </div>
+
+                <p class="team-description">
+                    Trackhouse brings an international motorsport
+                    identity to MotoGP, pairing Aprilia machinery
+                    with a modern and ambitious racing organisation.
+                </p>
+
+                <div class="rider-heading">Official Riders</div>
+
+                <div class="team-riders">
+
+                    <div class="team-rider">
+                        <span class="rider-number">#25</span>
+                        <span class="rider-name">Raul Fernandez</span>
+                        <span class="rider-country">Spain</span>
+                    </div>
+
+                    <div class="team-rider">
+                        <span class="rider-number">#79</span>
+                        <span class="rider-name">Ai Ogura</span>
+                        <span class="rider-country">Japan</span>
+                    </div>
+
+                </div>
+
+                <div class="team-footer">
+                    <span>TEAM</span>
+                    <strong>TRACKHOUSE</strong>
+                </div>
+
+            </article>
+
+        </div>
+
+    </main>
+
+
+    <!-- FINAL BANNER -->
+
+    <section class="teams-banner">
+        <p>11 TEAMS. 22 RIDERS. ONE CHAMPIONSHIP.</p>
+        <h2>BUILT FOR <span>THE LIMIT.</span></h2>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="index.html" class="logo">
+                MOTO<span>RUSH</span>
+            </a>
+
+            <p>
+                Built for the speed. Driven by passion.
+                Experience the world of MotoGP.
+            </p>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright">
+                © 2026 MotoRush. Student project. All rights reserved.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

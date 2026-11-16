@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Reports | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .report-section {
+            margin-bottom: 30px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .report-card {
+            background: #101820;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 23px;
+            border-radius: 10px;
+        }
+
+        .report-card span {
+            display: block;
+            color: #9aa8b3;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+        }
+
+        .report-card strong {
+            display: block;
+            color: #f4f1ea;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+        }
+
+        .report-card small {
+            display: block;
+            color: #00b3b8;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .report-panels {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .report-panel {
+            background: #101820;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .report-panel h2 {
+            color: #f4f1ea;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 25px;
+            margin: 0 0 20px;
+        }
+
+        .report-panel h2 span {
+            color: #00b3b8;
+        }
+
+        .report-bar-item {
+            margin-bottom: 19px;
+        }
+
+        .report-bar-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: #f4f1ea;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .report-bar-track {
+            width: 100%;
+            height: 9px;
+            background: #25313a;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .report-bar-fill {
+            height: 100%;
+            background: #00b3b8;
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .report-bar-fill.completed {
+            background: #00b3b8;
+        }
+
+        .report-bar-fill.upcoming {
+            background: #e0a83e;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-size: 12px;
+            color: #f4f1ea;
+        }
+
+        .report-table th {
+            color: #9aa8b3;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .report-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .report-empty {
+            color: #9aa8b3 !important;
+            text-align: center !important;
+            padding: 25px !important;
+        }
+
+        .report-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .report-actions p {
+            color: #9aa8b3;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .report-button {
+            border: none;
+            background: #00b3b8;
+            color: #081116;
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 11px;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .report-button:hover {
+            background: #f4f1ea;
+        }
+
+        .report-secondary-button {
+            background: transparent;
+            color: #f4f1ea;
+            border: 1px solid #40505c;
+        }
+
+        .report-secondary-button:hover {
+            background: #25313a;
+            color: #fff;
+        }
+
+        .report-status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .report-status.active {
+            background: rgba(0,179,184,0.14);
+            color: #00d4d4;
+        }
+
+        .report-status.inactive {
+            background: rgba(224,168,62,0.14);
+            color: #e0a83e;
+        }
+
+        .report-date {
+            color: #9aa8b3;
+            font-size: 11px;
+        }
+
+        @media (max-width: 1000px) {
+            .report-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .report-panels {
+                grid-template-columns: 1fr;
+            }
+
+            .report-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .report-card {
+                padding: 16px;
+            }
+
+            .report-card strong {
+                font-size: 30px;
+            }
+
+            .report-panel {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="admin-dashboard.html" class="admin-logo">
+            MOTO<span>RUSH</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="admin-navigation">
+
+            <a href="admin-dashboard.html" class="admin-nav-link">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="admin-riders.html" class="admin-nav-link">
+                <span class="nav-icon">♟</span> Manage Riders
+            </a>
+
+            <a href="admin-teams.html" class="admin-nav-link">
+                <span class="nav-icon">⚑</span> Manage Teams
+            </a>
+
+            <a href="admin-races.html" class="admin-nav-link">
+                <span class="nav-icon">🏁</span> Manage Races
+            </a>
+
+            <a href="admin-users.html" class="admin-nav-link">
+                <span class="nav-icon">♙</span> Manage Users
+            </a>
+
+            <a href="admin-results.html" class="admin-nav-link">
+                <span class="nav-icon">🏆</span> Manage Results
+            </a>
+
+            <a href="admin-reports.html" class="admin-nav-link active">
+                <span class="nav-icon">▤</span> Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="sidebar-label">WEBSITE</p>
+
+            <a href="index.html" class="admin-nav-link">
+                <span class="nav-icon">↗</span> Visit Website
+            </a>
+
+            <a href="admin-login.html" class="admin-nav-link logout-link">
+                <span class="nav-icon">⇥</span> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div>
+                <p class="admin-topbar-label">MOTORUSH MANAGEMENT</p>
+                <h1>ADMIN <span>REPORTS</span></h1>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-profile-icon">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Control Centre</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="management-page-intro">
+
+            <div>
+                <p class="dashboard-kicker">PERFORMANCE ANALYTICS</p>
+
+                <h2>THE NUMBERS BEHIND <span>THE RACE.</span></h2>
+
+                <p>
+                    Monitor users, riders, teams, race schedules and
+                    championship performance in one place.
+                </p>
+
+                <p class="report-date" id="reportGenerated">
+                    Report generated on: --
+                </p>
+            </div>
+
+            <a href="admin-dashboard.html" class="management-back-link">
+                ← DASHBOARD
+            </a>
+
+        </section>
+
+
+        <!-- REPORT ACTIONS -->
+        <section class="report-actions">
+
+            <p>
+                Reports are calculated from your saved MotoRush records.
+            </p>
+
+            <div>
+                <button type="button" class="report-button report-secondary-button"
+                    id="refreshReportsButton">
+                    ↻ REFRESH
+                </button>
+
+                <button type="button" class="report-button"
+                    id="exportReportButton">
+                    ↓ EXPORT CSV
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN STATISTICS -->
+        <section class="report-section">
+
+            <div class="report-grid">
+
+                <article class="report-card">
+                    <span>TOTAL REGISTERED USERS</span>
+                    <strong id="reportUsers">00</strong>
+                    <small>Community accounts</small>
+                </article>
+
+                <article class="report-card">
+                    <span>TOTAL RIDERS</span>
+                    <strong id="reportRiders">00</strong>
+                    <small>Rider records</small>
+                </article>
+
+                <article class="report-card">
+                    <span>TOTAL TEAMS</span>
+                    <strong id="reportTeams">00</strong>
+                    <small>Registered teams</small>
+                </article>
+
+                <article class="report-card">
+                    <span>TOTAL RACES</span>
+                    <strong id="reportRaces">00</strong>
+                    <small>Season race records</small>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- RACE AND USER ANALYTICS -->
+        <section class="report-panels">
+
+            <article class="report-panel">
+
+                <h2>RACE <span>OVERVIEW</span></h2>
+
+                <div class="report-bar-item">
+
+                    <div class="report-bar-heading">
+                        <span>Completed Races</span>
+                        <strong id="completedRaceCount">0</strong>
+                    </div>
+
+                    <div class="report-bar-track">
+                        <div class="report-bar-fill completed"
+                            id="completedRaceBar"></div>
+                    </div>
+
+                </div>
+
+                <div class="report-bar-item">
+
+                    <div class="report-bar-heading">
+                        <span>Upcoming Races</span>
+                        <strong id="upcomingRaceCount">0</strong>
+                    </div>
+
+                    <div class="report-bar-track">
+                        <div class="report-bar-fill upcoming"
+                            id="upcomingRaceBar"></div>
+                    </div>
+
+                </div>
+
+                <div class="report-bar-item">
+
+                    <div class="report-bar-heading">
+                        <span>Total Race Results</span>
+                        <strong id="reportResults">0</strong>
+                    </div>
+
+                    <div class="report-bar-track">
+                        <div class="report-bar-fill"
+                            id="resultBar"></div>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="report-panel">
+
+                <h2>USER <span>OVERVIEW</span></h2>
+
+                <div class="report-bar-item">
+
+                    <div class="report-bar-heading">
+                        <span>Active Users</span>
+                        <strong id="reportActiveUsers">0</strong>
+                    </div>
+
+                    <div class="report-bar-track">
+                        <div class="report-bar-fill completed"
+                            id="activeUserBar"></div>
+                    </div>
+
+                </div>
+
+                <div class="report-bar-item">
+
+                    <div class="report-bar-heading">
+                        <span>Inactive Users</span>
+                        <strong id="reportInactiveUsers">0</strong>
+                    </div>
+
+                    <div class="report-bar-track">
+                        <div class="report-bar-fill upcoming"
+                            id="inactiveUserBar"></div>
+                    </div>
+
+                </div>
+
+                <div class="report-bar-item">
+
+                    <div class="report-bar-heading">
+                        <span>Total Championship Points</span>
+                        <strong id="reportPoints">0</strong>
+                    </div>
+
+                    <div class="report-bar-track">
+                        <div class="report-bar-fill"
+                            id="pointsBar"></div>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- TOP RIDERS AND TEAMS -->
+        <section class="report-panels">
+
+            <article class="report-panel">
+
+                <h2>TOP <span>RIDERS</span></h2>
+
+                <div class="report-table-wrapper">
+
+                    <table class="report-table">
+
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>RIDER</th>
+                                <th>TEAM</th>
+                                <th>POINTS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="topRidersTable">
+
+                            <tr>
+                                <td colspan="4" class="report-empty">
+                                    No results available.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+            <article class="report-panel">
+
+                <h2>TOP <span>TEAMS</span></h2>
+
+                <div class="report-table-wrapper">
+
+                    <table class="report-table">
+
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>TEAM</th>
+                                <th>POINTS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="topTeamsTable">
+
+                            <tr>
+                                <td colspan="3" class="report-empty">
+                                    No results available.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- RECENT RESULTS -->
+        <section class="report-panel report-section">
+
+            <h2>RECENT <span>RACE RESULTS</span></h2>
+
+            <div class="report-table-wrapper">
+
+                <table class="report-table">
+
+                    <thead>
+                        <tr>
+                            <th>GRAND PRIX</th>
+                            <th>RIDER</th>
+                            <th>TEAM</th>
+                            <th>POSITION</th>
+                            <th>POINTS</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentResultsTable">
+
+                        <tr>
+                            <td colspan="6" class="report-empty">
+                                No race results available.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-dashboard-footer">
+
+            <p class="copyright">
+                © 2026 MotoRush. Admin Control Centre.
+            </p>
+
+            <span>BUILT FOR THE LOVE OF RACING.</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="admin-reports.js"></script>
+
+</body>
+</html>

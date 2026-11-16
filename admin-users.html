@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-dashboard-body">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <a href="admin-dashboard.html" class="admin-logo">
+            MOTO<span>RUSH</span>
+        </a>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="admin-navigation">
+
+            <a href="admin-dashboard.html" class="admin-nav-link">
+                <span class="nav-icon">▦</span> Dashboard
+            </a>
+
+            <a href="admin-riders.html" class="admin-nav-link">
+                <span class="nav-icon">♟</span> Manage Riders
+            </a>
+
+            <a href="admin-teams.html" class="admin-nav-link">
+                <span class="nav-icon">⚑</span> Manage Teams
+            </a>
+
+            <a href="admin-races.html" class="admin-nav-link">
+                <span class="nav-icon">🏁</span> Manage Races
+            </a>
+
+            <a href="admin-users.html" class="admin-nav-link active">
+                <span class="nav-icon">♙</span> Manage Users
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="sidebar-label">WEBSITE</p>
+
+            <a href="index.html" class="admin-nav-link">
+                <span class="nav-icon">↗</span> Visit Website
+            </a>
+
+            <a href="admin-login.html" class="admin-nav-link logout-link">
+                <span class="nav-icon">⇥</span> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div>
+                <p class="admin-topbar-label">MOTORUSH MANAGEMENT</p>
+                <h1>USER <span>MANAGEMENT</span></h1>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-profile-icon">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Control Centre</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="management-page-intro">
+
+            <div>
+                <p class="dashboard-kicker">COMMUNITY CONTROL</p>
+                <h2>MANAGE THE <span>RACING COMMUNITY.</span></h2>
+                <p>
+                    View, search, update and manage MotoRush user accounts.
+                </p>
+            </div>
+
+            <a href="admin-dashboard.html" class="management-back-link">
+                ← DASHBOARD
+            </a>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="rider-summary-grid">
+
+            <article class="rider-summary-card">
+                <span>TOTAL USERS</span>
+                <strong id="userTotal">00</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>ACTIVE USERS</span>
+                <strong id="activeUserTotal">00</strong>
+            </article>
+
+            <article class="rider-summary-card">
+                <span>INACTIVE USERS</span>
+                <strong id="inactiveUserTotal">00</strong>
+            </article>
+
+        </section>
+
+
+        <!-- USER MANAGEMENT TABLE -->
+        <section class="rider-management-panel">
+
+            <div class="rider-panel-heading">
+
+                <div>
+                    <p class="dashboard-kicker">ACCOUNT RECORDS</p>
+                    <h2>REGISTERED <span>USERS</span></h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="add-rider-button"
+                    id="addUserButton"
+                >
+                    + ADD NEW USER
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="rider-table-tools">
+
+                <input
+                    type="search"
+                    id="userSearch"
+                    placeholder="Search by name, email or phone..."
+                    aria-label="Search users"
+                >
+
+                <select id="userStatusFilter" aria-label="Filter users by status">
+                    <option value="">All User Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="rider-table-wrapper">
+
+                <table class="rider-admin-table user-admin-table">
+
+                    <thead>
+                        <tr>
+                            <th>USER ID</th>
+                            <th>FULL NAME</th>
+                            <th>EMAIL ADDRESS</th>
+                            <th>PHONE</th>
+                            <th>JOINED DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="userTableBody">
+                        <!-- User records loaded using JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="rider-table-note" id="userTableNote">
+                Showing user records.
+            </p>
+
+        </section>
+
+
+        <!-- ADD / EDIT USER MODAL -->
+        <div class="rider-modal" id="userModal">
+
+            <div class="rider-modal-content">
+
+                <div class="rider-modal-heading">
+
+                    <div>
+                        <p class="dashboard-kicker">ACCOUNT INFORMATION</p>
+                        <h2 id="userModalTitle">ADD NEW <span>USER</span></h2>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="close-rider-modal"
+                        id="closeUserModal"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+
+                <form id="userForm" novalidate>
+
+                    <input type="hidden" id="userId">
+
+                    <div class="rider-form-grid">
+
+                        <div class="form-field">
+                            <label for="userName">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="userName"
+                                placeholder="Enter full name"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="userNameError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="userEmail">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="userEmail"
+                                placeholder="Enter email address"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="userEmailError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="userPhone">Phone Number</label>
+
+                            <input
+                                type="tel"
+                                id="userPhone"
+                                placeholder="Enter phone number"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="userPhoneError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="userJoined">Joined Date</label>
+
+                            <input
+                                type="date"
+                                id="userJoined"
+                                required
+                            >
+
+                            <small class="rider-field-error" id="userJoinedError"></small>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="userStatus">Account Status</label>
+
+                            <select id="userStatus" required>
+                                <option value="">Select status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+
+                            <small class="rider-field-error" id="userStatusError"></small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="rider-form-actions">
+
+                        <button
+                            type="button"
+                            class="cancel-rider-button"
+                            id="cancelUserButton"
+                        >
+                            CANCEL
+                        </button>
+
+                        <button type="submit" class="save-rider-button">
+                            SAVE USER
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-dashboard-footer">
+            <p class="copyright">© 2026 MotoRush. Admin Control Centre.</p>
+            <span>BUILT FOR THE LOVE OF RACING.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="admin-users.js"></script>
+
+</body>
+</html>

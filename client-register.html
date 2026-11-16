@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="auth-body">
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MOTO<span>RUSH</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="riders.html">Riders</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="calendar.html">Race Calendar</a></li>
+                <li><a href="standings.html">Standings</a></li>
+                <li><a href="client-login.html" class="login-link">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main class="auth-section">
+
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <p class="auth-kicker">WELCOME TO THE GRID</p>
+
+                <h1>JOIN THE<br><span>RUSH.</span></h1>
+
+                <p>
+                    Become part of the MotoRush community.
+                    Follow your favourite riders, teams and every
+                    moment of the championship.
+                </p>
+
+                <div class="auth-visual-footer">
+                    <span>BUILT FOR SPEED.</span>
+                    <span>DRIVEN BY PASSION.</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="auth-form-area">
+
+            <div class="auth-form-container">
+
+                <a href="index.html" class="auth-back-link">
+                    ← BACK TO HOME
+                </a>
+
+                <p class="auth-kicker">CREATE YOUR ACCOUNT</p>
+
+                <h2>GET IN THE <span>GAME.</span></h2>
+
+                <p class="auth-description">
+                    Register to become a part of the MotoRush experience.
+                </p>
+
+
+                <form id="clientRegisterForm" class="auth-form" novalidate>
+
+                    <div class="form-field">
+                        <label for="fullName">Full Name</label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                        <small class="error-message" id="fullNameError"></small>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                        <small class="error-message" id="emailError"></small>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter 10-digit phone number"
+                            maxlength="10"
+                            autocomplete="tel"
+                            required
+                        >
+                        <small class="error-message" id="phoneError"></small>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <small class="error-message" id="passwordError"></small>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Re-enter your password"
+                            autocomplete="new-password"
+                            required
+                        >
+                        <small class="error-message" id="confirmPasswordError"></small>
+                    </div>
+
+
+                    <div class="auth-checkbox">
+                        <input type="checkbox" id="terms" name="terms" required>
+
+                        <label for="terms">
+                            I agree to the Terms and Conditions.
+                        </label>
+                    </div>
+
+                    <small class="error-message" id="termsError"></small>
+
+
+                    <button type="submit" class="auth-submit-button">
+                        CREATE ACCOUNT
+                    </button>
+
+
+                    <p class="auth-switch">
+                        Already have an account?
+                        <a href="client-login.html">Login here</a>
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="auth-footer">
+        <p class="copyright">
+            © 2026 MotoRush. Student project. All rights reserved.
+        </p>
+    </footer>
+
+
+    <script src="validation.js"></script>
+
+</body>
+</html>

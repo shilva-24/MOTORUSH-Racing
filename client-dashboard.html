@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Dashboard | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .dashboard-section {
+            min-height: 80vh;
+            padding: 55px 7%;
+            background: #080D12;
+            color: #F4F1EA;
+        }
+
+        .dashboard-welcome {
+            margin-bottom: 35px;
+        }
+
+        .dashboard-kicker {
+            color: #00B3B8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-welcome h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-welcome h1 span {
+            color: #00B3B8;
+        }
+
+        .dashboard-welcome p {
+            color: #A9B0B5;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-card {
+            background: #101820;
+            border: 1px solid #26333B;
+            padding: 25px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            border-color: #00B3B8;
+            transform: translateY(-4px);
+        }
+
+        .dashboard-card small {
+            color: #A9B0B5;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .dashboard-card h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 27px;
+            margin: 13px 0 8px;
+        }
+
+        .dashboard-card p {
+            color: #A9B0B5;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .dashboard-card a {
+            display: inline-block;
+            margin-top: 18px;
+            color: #00B3B8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .dashboard-card a:hover {
+            color: #F4F1EA;
+        }
+
+        .dashboard-panel {
+            background: #101820;
+            border: 1px solid #26333B;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-panel h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .profile-item small {
+            display: block;
+            color: #A9B0B5;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .profile-item strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .dashboard-button {
+            display: inline-block;
+            padding: 13px 22px;
+            background: #00B3B8;
+            color: #080D12;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .dashboard-button:hover {
+            background: #F4F1EA;
+        }
+
+        .dashboard-logout {
+            background: transparent;
+            color: #F4F1EA;
+            border: 1px solid #52616B;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .dashboard-logout:hover {
+            background: #E10600;
+            border-color: #E10600;
+            color: white;
+        }
+
+        .dashboard-footer {
+            background: #080D12;
+            border-top: 1px solid #26333B;
+            padding: 22px;
+            text-align: center;
+            color: #A9B0B5;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .dashboard-section {
+                padding: 40px 5%;
+            }
+
+            .dashboard-grid,
+            .profile-details {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-panel {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                MOTO<span>RUSH</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="riders.html">Riders</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="calendar.html">Race Calendar</a></li>
+                <li><a href="standings.html">Standings</a></li>
+                <li><a href="client-dashboard.html" class="active">Dashboard</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- CLIENT DASHBOARD -->
+    <main class="dashboard-section">
+
+        <!-- WELCOME -->
+        <section class="dashboard-welcome">
+
+            <p class="dashboard-kicker">
+                MOTORUSH RIDER AREA
+            </p>
+
+            <h1>
+                WELCOME TO YOUR
+                <span>GRID.</span>
+            </h1>
+
+            <p>
+                Your MotoRush account is ready.
+                Explore riders, teams and the latest championship information.
+            </p>
+
+        </section>
+
+
+        <!-- QUICK ACCESS CARDS -->
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card">
+
+                <small>01 / RIDER LINEUP</small>
+
+                <h2>EXPLORE RIDERS</h2>
+
+                <p>
+                    Discover your favourite MotoGP riders
+                    and learn more about their racing careers.
+                </p>
+
+                <a href="riders.html">VIEW RIDERS →</a>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <small>02 / TEAM PADDOCK</small>
+
+                <h2>EXPLORE TEAMS</h2>
+
+                <p>
+                    Discover racing teams, manufacturers
+                    and their rider lineups.
+                </p>
+
+                <a href="teams.html">VIEW TEAMS →</a>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <small>03 / RACE SEASON</small>
+
+                <h2>RACE CALENDAR</h2>
+
+                <p>
+                    Explore the race calendar and follow
+                    the championship schedule.
+                </p>
+
+                <a href="calendar.html">VIEW CALENDAR →</a>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <small>04 / CHAMPIONSHIP</small>
+
+                <h2>STANDINGS</h2>
+
+                <p>
+                    Check the championship standings
+                    and follow the competition.
+                </p>
+
+                <a href="standings.html">VIEW STANDINGS →</a>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <small>05 / RACING MOMENTS</small>
+
+                <h2>GALLERY</h2>
+
+                <p>
+                    Explore racing photographs and
+                    memorable MotoGP moments.
+                </p>
+
+                <a href="gallery.html">EXPLORE GALLERY →</a>
+
+            </div>
+
+
+            <div class="dashboard-card">
+
+                <small>06 / MOTORSport</small>
+
+                <h2>BACK TO HOME</h2>
+
+                <p>
+                    Return to the MotoRush homepage
+                    and explore the complete website.
+                </p>
+
+                <a href="index.html">VISIT WEBSITE →</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE INFORMATION -->
+        <section class="dashboard-panel">
+
+            <h2>MY ACCOUNT</h2>
+
+            <div class="profile-details">
+
+                <div class="profile-item">
+                    <small>FULL NAME</small>
+                    <strong id="profileName">MotoRush Rider</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>EMAIL ADDRESS</small>
+                    <strong id="profileEmail">Not available</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>ACCOUNT TYPE</small>
+                    <strong>CLIENT / RIDER</strong>
+                </div>
+
+                <div class="profile-item">
+                    <small>ACCOUNT STATUS</small>
+                    <strong>ACTIVE</strong>
+                </div>
+
+            </div>
+
+            <div class="dashboard-actions">
+
+                <a href="index.html" class="dashboard-button">
+                    EXPLORE MOTORUSH
+                </a>
+
+                <button
+                    type="button"
+                    class="dashboard-button dashboard-logout"
+                    onclick="clientLogout()"
+                >
+                    LOG OUT
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+        <p>
+            © 2026 MotoRush. Student project. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- DASHBOARD AUTHENTICATION -->
+    <script>
+
+        const loggedInUser = sessionStorage.getItem("motorushClient");
+
+        if (!loggedInUser) {
+
+            window.location.replace("client-login.html");
+
+        } else {
+
+            const user = JSON.parse(loggedInUser);
+
+            document.getElementById("profileName").textContent =
+                user.name || "MotoRush Rider";
+
+            document.getElementById("profileEmail").textContent =
+                user.email || "Not available";
+
+        }
+
+
+        function clientLogout() {
+
+            sessionStorage.removeItem("motorushClient");
+
+            window.location.href = "client-login.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the 2026 MotoGP riders, teams and racing stars.">
+    <title>MotoRush | MotoGP Riders</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .riders-section {
+            padding: 80px 7%;
+            background: #080D12;
+        }
+
+        .riders-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .riders-heading h2 {
+            color: #F4F1EA;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(35px, 5vw, 55px);
+        }
+
+        .riders-heading h2 span {
+            color: #00B3B8;
+        }
+
+        .rider-tools {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .rider-tools input,
+        .rider-tools select {
+            min-height: 46px;
+            padding: 0 15px;
+            background: #101820;
+            color: #F4F1EA;
+            border: 1px solid #34414A;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .rider-tools input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .rider-tools select {
+            min-width: 210px;
+        }
+
+        .rider-tools input:focus,
+        .rider-tools select:focus {
+            border-color: #00B3B8;
+        }
+
+        .rider-count {
+            color: #A7B0B5;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .rider-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .rider-card {
+            background: #101820;
+            border: 1px solid rgba(255,255,255,.1);
+            overflow: hidden;
+            transition: .3s ease;
+        }
+
+        .rider-card:hover {
+            transform: translateY(-6px);
+            border-color: #00B3B8;
+        }
+
+        /* Team-coloured rider photo background */
+        .rider-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: var(--team-color, #101820);
+            isolation: isolate;
+        }
+
+        .rider-image::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,.18),
+                    transparent 45%,
+                    rgba(0,0,0,.38)
+                );
+        }
+
+        .rider-image::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 35px solid rgba(255,255,255,.08);
+            border-radius: 50%;
+            right: -90px;
+            top: -80px;
+            z-index: 0;
+        }
+
+        .rider-image img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center bottom;
+            transition: transform .4s ease;
+        }
+
+        .rider-card:hover .rider-image img {
+            transform: scale(1.06);
+        }
+
+        .portrait-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,.25);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 100px;
+            font-weight: 900;
+        }
+
+        .rider-number {
+            position: absolute;
+            z-index: 3;
+            top: 12px;
+            left: 12px;
+            padding: 6px 12px;
+            background: #F4F1EA;
+            color: #080D12;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .rider-country {
+            position: absolute;
+            z-index: 3;
+            right: 12px;
+            bottom: 12px;
+            padding: 7px 10px;
+            background: rgba(8,13,18,.9);
+            color: #F4F1EA;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .rider-details {
+            padding: 20px;
+        }
+
+        .rider-details .team-name {
+            min-height: 30px;
+            color: #00B3B8;
+            font-size: 9px;
+            line-height: 1.6;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .rider-details h3 {
+            min-height: 55px;
+            color: #F4F1EA;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 27px;
+            line-height: 1.1;
+            margin: 7px 0 15px;
+        }
+
+        .rider-details h3 span {
+            color: #FFB000;
+        }
+
+        .rider-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            color: #A7B0B5;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .rider-profile-link {
+            display: inline-block;
+            margin-top: 16px;
+            color: #00B3B8;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .rider-profile-link:hover {
+            color: #FFB000;
+        }
+
+        .no-riders {
+            display: none;
+            padding: 35px 0;
+            color: #A7B0B5;
+            text-align: center;
+        }
+
+        .rider-note {
+            margin-top: 35px;
+            color: #A7B0B5;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .rider-quote {
+            padding: 85px 7%;
+            text-align: center;
+            background: #101820;
+        }
+
+        .rider-quote p {
+            color: #00B3B8;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .rider-quote h2 {
+            margin-top: 15px;
+            color: #F4F1EA;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: clamp(40px, 7vw, 75px);
+            line-height: .95;
+        }
+
+        .rider-quote h2 span {
+            color: #FFB000;
+        }
+
+        @media (max-width: 1050px) {
+            .rider-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 750px) {
+            .rider-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .riders-heading {
+                align-items: start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rider-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rider-image {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MOTO<span>RUSH</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="riders.html" class="active">Riders</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="calendar.html">Race Calendar</a></li>
+                <li><a href="standings.html">Standings</a></li>
+            </ul>
+
+            <a href="client-login.html" class="login-btn">LOGIN ↗</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="riders-hero">
+            <div class="riders-hero-content">
+                <p class="eyebrow">2026 MOTOGP CHAMPIONSHIP</p>
+                <h1>MEET THE<br><span>RIDERS.</span></h1>
+                <p>
+                    Twenty-two riders. Eleven teams. One championship.
+                    Discover the athletes pushing motorcycle racing to its limits.
+                </p>
+            </div>
+
+            <div class="riders-hero-number">93</div>
+        </section>
+
+        <section class="riders-section">
+
+            <div class="riders-heading">
+                <div>
+                    <p class="eyebrow">THE ATHLETES OF MOTOGP</p>
+                    <h2>THE RIDER <span>LINEUP</span></h2>
+                </div>
+
+                <p class="eyebrow">2026 SEASON · PREMIER CLASS</p>
+            </div>
+
+            <div class="rider-tools">
+                <input
+                    type="search"
+                    id="riderSearch"
+                    placeholder="Search rider, number or team..."
+                    aria-label="Search riders">
+
+                <select id="teamFilter" aria-label="Filter riders by team">
+                    <option value="all">ALL TEAMS</option>
+                </select>
+            </div>
+
+            <p class="rider-count" id="riderCount">SHOWING 22 RIDERS</p>
+
+            <div class="rider-grid" id="riderGrid"></div>
+
+            <p class="no-riders" id="noRiders">
+                No riders found. Try another search.
+            </p>
+
+            <p class="rider-note">
+                2026 MotoGP premier-class rider lineup. Rider portraits are
+                loaded from external image servers and require an internet connection.
+            </p>
+
+        </section>
+
+        <section class="rider-quote">
+            <p>THE LIMIT IS JUST THE BEGINNING</p>
+            <h2>RIDE FAST.<br><span>RIDE FEARLESS.</span></h2>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <a href="index.html" class="logo">MOTO<span>RUSH</span></a>
+        <p>THE ULTIMATE MOTOGP RACING EXPERIENCE</p>
+        <p class="copyright">© 2026 MotoRush. Student project. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const riders = [
+
+            {
+                name: "Johann Zarco",
+                first: "JOHANN",
+                last: "ZARCO",
+                number: 5,
+                country: "FRANCE",
+                team: "Castrol Honda LCR",
+                manufacturer: "HONDA",
+                initials: "JZ",
+                color: "#C8102E",
+                image: "https://cdn.themandalikagp.com/storage/content/2024/03/26/1711458009_33395dd8c8b33bbb1fe5.webp?v=1740868899"
+            },
+
+            {
+                name: "Toprak Razgatlioglu",
+                first: "TOPRAK",
+                last: "RAZGATLIOGLU",
+                number: 7,
+                country: "TÜRKIYE",
+                team: "Prima Pramac Yamaha MotoGP",
+                manufacturer: "YAMAHA",
+                initials: "TR",
+                color: "#0076B9",
+                image: "https://dinamik.tmf.org.tr/uploads/630_615419903_1282965037209964_6856406736739564653_n.jpg"
+            },
+
+            {
+                name: "Luca Marini",
+                first: "LUCA",
+                last: "MARINI",
+                number: 10,
+                country: "ITALY",
+                team: "Honda HRC Castrol",
+                manufacturer: "HONDA",
+                initials: "LM",
+                color: "#C8102E",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738918024_22864d14a0b71a2c1bee.webp?v=1747697372"
+            },
+
+            {
+                name: "Diogo Moreira",
+                first: "DIOGO",
+                last: "MOREIRA",
+                number: 11,
+                country: "BRAZIL",
+                team: "Pro Honda LCR",
+                manufacturer: "HONDA",
+                initials: "DM",
+                color: "#C8102E",
+                image: "https://cdn-6.motorsport.com/images/mgl/0ZqA5y46/s8/diogo-moreira-team-lcr.jpg"
+            },
+
+            {
+                name: "Maverick Vinales",
+                first: "MAVERICK",
+                last: "VIÑALES",
+                number: 12,
+                country: "SPAIN",
+                team: "Red Bull KTM Tech3",
+                manufacturer: "KTM",
+                initials: "MV",
+                color: "#E65B18",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738918927_cdd4c893165f5bc6b92f.webp?v=1747697372"
+            },
+
+            {
+                name: "Fabio Quartararo",
+                first: "FABIO",
+                last: "QUARTARARO",
+                number: 20,
+                country: "FRANCE",
+                team: "Monster Energy Yamaha MotoGP",
+                manufacturer: "YAMAHA",
+                initials: "FQ",
+                color: "#0076B9",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738917897_924c26155cc431102c7f.webp?v=1747697372"
+            },
+
+            {
+                name: "Franco Morbidelli",
+                first: "FRANCO",
+                last: "MORBIDELLI",
+                number: 21,
+                country: "ITALY",
+                team: "Pertamina Enduro VR46 Racing Team",
+                manufacturer: "DUCATI",
+                initials: "FM",
+                color: "#F5D900",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738918630_1a5d8e262b1593e9a0a9.webp?v=1747697372"
+            },
+
+            {
+                name: "Enea Bastianini",
+                first: "ENEA",
+                last: "BASTIANINI",
+                number: 23,
+                country: "ITALY",
+                team: "Red Bull KTM Tech3",
+                manufacturer: "KTM",
+                initials: "EB",
+                color: "#E65B18",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738918753_8e7362661fd2e343e157.webp?v=1747697372"
+            },
+
+            {
+                name: "Raul Fernandez",
+                first: "RAÚL",
+                last: "FERNÁNDEZ",
+                number: 25,
+                country: "SPAIN",
+                team: "Trackhouse MotoGP Team",
+                manufacturer: "APRILIA",
+                initials: "RF",
+                color: "#174A8B",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738918848_f74cffa2c9f0159ef9b7.webp?v=1747697372"
+            },
+
+            {
+                name: "Brad Binder",
+                first: "BRAD",
+                last: "BINDER",
+                number: 33,
+                country: "SOUTH AFRICA",
+                team: "Red Bull KTM Factory Racing",
+                manufacturer: "KTM",
+                initials: "BB",
+                color: "#E65B18",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738919159_c6eed1608abf8209fda1.webp?v=1747697372"
+            },
+
+            {
+                name: "Joan Mir",
+                first: "JOAN",
+                last: "MIR",
+                number: 36,
+                country: "SPAIN",
+                team: "Honda HRC Castrol",
+                manufacturer: "HONDA",
+                initials: "JM",
+                color: "#C8102E",
+                image: "https://cdn.themandalikagp.com/storage/content/2024/03/27/1711551551_5537013116141faf4804.webp?v=1740868899"
+            },
+
+            {
+                name: "Pedro Acosta",
+                first: "PEDRO",
+                last: "ACOSTA",
+                number: 37,
+                country: "SPAIN",
+                team: "Red Bull KTM Factory Racing",
+                manufacturer: "KTM",
+                initials: "PA",
+                color: "#E65B18",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738919099_3c65fe21dd069d4e2009.webp?v=1747697372"
+            },
+
+            {
+                name: "Alex Rins",
+                first: "ALEX",
+                last: "RINS",
+                number: 42,
+                country: "SPAIN",
+                team: "Monster Energy Yamaha MotoGP",
+                manufacturer: "YAMAHA",
+                initials: "AR",
+                color: "#0076B9",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738919715_8ef7bdc0cb01e539c9a9.webp?v=1747697372"
+            },
+
+            {
+                name: "Jack Miller",
+                first: "JACK",
+                last: "MILLER",
+                number: 43,
+                country: "AUSTRALIA",
+                team: "Prima Pramac Yamaha MotoGP",
+                manufacturer: "YAMAHA",
+                initials: "JM",
+                color: "#0076B9",
+                image: "https://cdn.themandalikagp.com/storage/content/2024/03/27/1711551909_786869459db31a9d73d8.webp?v=1740868899"
+            },
+
+            {
+                name: "Fabio Di Giannantonio",
+                first: "FABIO",
+                last: "DI GIANNANTONIO",
+                number: 49,
+                country: "ITALY",
+                team: "Pertamina Enduro VR46 Racing Team",
+                manufacturer: "DUCATI",
+                initials: "FD",
+                color: "#F5D900",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738919799_990691c43b5131db9021.webp?v=1747697372"
+            },
+
+            {
+                name: "Fermin Aldeguer",
+                first: "FERMÍN",
+                last: "ALDEGUER",
+                number: 54,
+                country: "SPAIN",
+                team: "BK8 Gresini Racing MotoGP",
+                manufacturer: "DUCATI",
+                initials: "FA",
+                color: "#168BCB",
+                image: "https://cdn.themandalikagp.com/storage/content/2024/03/27/1711551792_ac55b401dc6c8083b8de.webp?v=1740868899"
+            },
+
+            {
+                name: "Francesco Bagnaia",
+                first: "FRANCESCO",
+                last: "BAGNAIA",
+                number: 63,
+                country: "ITALY",
+                team: "Ducati Lenovo Team",
+                manufacturer: "DUCATI",
+                initials: "FB",
+                color: "#D71920",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738917818_670434dac81cc15e109f.webp?v=1747697372"
+            },
+
+            {
+                name: "Marco Bezzecchi",
+                first: "MARCO",
+                last: "BEZZECCHI",
+                number: 72,
+                country: "ITALY",
+                team: "Aprilia Racing",
+                manufacturer: "APRILIA",
+                initials: "MB",
+                color: "#B71927",
+                image: "https://cdn.themandalikagp.com/storage/content/2024/03/27/1711552049_0fd88576a23952c9ee23.webp?v=1740868899"
+            },
+
+            {
+                name: "Alex Marquez",
+                first: "ALEX",
+                last: "MÁRQUEZ",
+                number: 73,
+                country: "SPAIN",
+                team: "BK8 Gresini Racing MotoGP",
+                manufacturer: "DUCATI",
+                initials: "AM",
+                color: "#168BCB",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738919715_8ef7bdc0cb01e539c9a9.webp?v=1747697372"
+            },
+
+            {
+                name: "Ai Ogura",
+                first: "AI",
+                last: "OGURA",
+                number: 79,
+                country: "JAPAN",
+                team: "Trackhouse MotoGP Team",
+                manufacturer: "APRILIA",
+                initials: "AO",
+                color: "#174A8B",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738919525_fb71cb5d1c31488fa26c.webp?v=1747697372"
+            },
+
+            {
+                name: "Jorge Martin",
+                first: "JORGE",
+                last: "MARTÍN",
+                number: 89,
+                country: "SPAIN",
+                team: "Aprilia Racing",
+                manufacturer: "APRILIA",
+                initials: "JM",
+                color: "#B71927",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/02/07/1738918119_be4a8b6f0c4e3461bd88.webp?v=1747697372"
+            },
+
+            {
+                name: "Marc Marquez",
+                first: "MARC",
+                last: "MÁRQUEZ",
+                number: 93,
+                country: "SPAIN",
+                team: "Ducati Lenovo Team",
+                manufacturer: "DUCATI",
+                initials: "MM",
+                color: "#D71920",
+                image: "https://cdn.themandalikagp.com/storage/content/2025/10/02/1759366562_e2304ef0f6531cfe79f2.webp?v=1759366562"
+            }
+
+        ];
+
+        const riderGrid = document.getElementById("riderGrid");
+        const riderSearch = document.getElementById("riderSearch");
+        const teamFilter = document.getElementById("teamFilter");
+        const riderCount = document.getElementById("riderCount");
+        const noRiders = document.getElementById("noRiders");
+
+        // Create team filter options.
+        const teams = [...new Set(riders.map(rider => rider.team))];
+
+        teams.sort().forEach(function(team) {
+            const option = document.createElement("option");
+            option.value = team;
+            option.textContent = team.toUpperCase();
+            teamFilter.appendChild(option);
+        });
+
+        // Display and filter rider cards.
+        function displayRiders() {
+
+            const searchValue = riderSearch.value.toLowerCase().trim();
+            const selectedTeam = teamFilter.value;
+
+            const filteredRiders = riders.filter(function(rider) {
+
+                const searchableText = (
+                    rider.name + " " +
+                    rider.number + " " +
+                    rider.country + " " +
+                    rider.team + " " +
+                    rider.manufacturer
+                ).toLowerCase();
+
+                const matchesSearch = searchableText.includes(searchValue);
+
+                const matchesTeam =
+                    selectedTeam === "all" || rider.team === selectedTeam;
+
+                return matchesSearch && matchesTeam;
+            });
+
+            riderGrid.innerHTML = filteredRiders.map(function(rider) {
+
+                return `
+                    <article class="rider-card">
+
+                        <div class="rider-image"
+                             style="--team-color: ${rider.color}">
+
+                            <div class="portrait-fallback">
+                                ${rider.initials}
+                            </div>
+
+                            <img
+                                src="${rider.image}"
+                                alt="${rider.name} - MotoGP rider portrait"
+                                loading="lazy"
+                                referrerpolicy="no-referrer"
+                                onerror="this.style.display='none'">
+
+                            <span class="rider-number">
+                                ${rider.number}
+                            </span>
+
+                            <span class="rider-country">
+                                ${rider.country}
+                            </span>
+
+                        </div>
+
+                        <div class="rider-details">
+
+                            <p class="team-name">
+                                ${rider.team.toUpperCase()}
+                            </p>
+
+                            <h3>
+                                ${rider.first}
+                                <span>${rider.last}</span>
+                            </h3>
+
+                            <div class="rider-meta">
+                                <span>RIDER NO. ${rider.number}</span>
+                                <span>${rider.manufacturer}</span>
+                            </div>
+
+                            <a
+                                class="rider-profile-link"
+                                href="https://www.motogp.com/en/riders/"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                OFFICIAL RIDER PROFILES ↗
+                            </a>
+
+                        </div>
+
+                    </article>
+                `;
+
+            }).join("");
+
+            riderCount.textContent =
+                "SHOWING " + filteredRiders.length + " OF 22 RIDERS";
+
+            noRiders.style.display =
+                filteredRiders.length === 0 ? "block" : "none";
+        }
+
+        riderSearch.addEventListener("input", displayRiders);
+        teamFilter.addEventListener("change", displayRiders);
+
+        displayRiders();
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

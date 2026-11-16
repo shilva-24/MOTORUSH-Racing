@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Championship Standings | MotoRush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">MOTO<span>RUSH</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="riders.html">Riders</a></li>
+                <li><a href="teams.html">Teams</a></li>
+                <li><a href="calendar.html">Race Calendar</a></li>
+                <li><a href="standings.html" class="active">Standings</a></li>
+                <li><a href="client-login.html" class="login-link">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="standings-hero">
+        <div class="standings-hero-content">
+            <p class="standings-kicker">2026 MOTOGP WORLD CHAMPIONSHIP</p>
+
+            <h1>THE ROAD<br>TO <span>GLORY.</span></h1>
+
+            <p>
+                Every point matters. Every position counts.
+                Follow the riders fighting for the MotoGP crown.
+            </p>
+
+            <a href="#rider-standings" class="standings-button">
+                VIEW CHAMPIONSHIP
+            </a>
+        </div>
+
+        <div class="standings-year">2026</div>
+    </section>
+
+
+    <!-- CHAMPIONSHIP SUMMARY -->
+    <section class="championship-summary">
+        <div class="summary-item">
+            <span>CHAMPIONSHIP LEADER</span>
+            <h2>MARC MARQUEZ</h2>
+            <p>#93 · DUCATI LENOVO TEAM</p>
+        </div>
+
+        <div class="summary-points">
+            <h2>431</h2>
+            <p>CHAMPIONSHIP POINTS</p>
+        </div>
+
+        <div class="summary-gap">
+            <h2>+60</h2>
+            <p>POINTS AHEAD OF SECOND</p>
+        </div>
+    </section>
+
+
+    <!-- TOP THREE -->
+    <section class="podium-section">
+        <div class="standings-heading">
+            <p class="section-label">THE FRONT RUNNERS</p>
+            <h2>THE TOP <span>THREE</span></h2>
+        </div>
+
+        <div class="podium-grid">
+
+            <article class="podium-card second-place">
+                <span class="podium-position">02</span>
+                <p class="podium-label">SECOND PLACE</p>
+                <h3>JORGE<br>MARTIN</h3>
+                <p class="podium-team">APRILIA RACING</p>
+                <div class="podium-score">
+                    <strong>371</strong>
+                    <span>POINTS</span>
+                </div>
+                <span class="podium-number">#89</span>
+            </article>
+
+            <article class="podium-card first-place">
+                <span class="podium-position">01</span>
+                <p class="podium-label">CHAMPIONSHIP LEADER</p>
+                <h3>MARC<br>MARQUEZ</h3>
+                <p class="podium-team">DUCATI LENOVO TEAM</p>
+                <div class="podium-score">
+                    <strong>431</strong>
+                    <span>POINTS</span>
+                </div>
+                <span class="podium-number">#93</span>
+            </article>
+
+            <article class="podium-card third-place">
+                <span class="podium-position">03</span>
+                <p class="podium-label">THIRD PLACE</p>
+                <h3>MARCO<br>BEZZECCHI</h3>
+                <p class="podium-team">APRILIA RACING</p>
+                <div class="podium-score">
+                    <strong>357</strong>
+                    <span>POINTS</span>
+                </div>
+                <span class="podium-number">#72</span>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- FULL RIDER STANDINGS -->
+    <section class="rider-standings-section" id="rider-standings">
+
+        <div class="standings-heading">
+            <p class="section-label">THE COMPLETE PICTURE</p>
+            <h2>RIDER <span>STANDINGS</span></h2>
+            <p class="standings-subtitle">
+                2026 MotoGP World Championship · Top 20 riders
+            </p>
+        </div>
+
+        <div class="standings-table-wrapper">
+            <table class="standings-table">
+
+                <thead>
+                    <tr>
+                        <th>POS</th>
+                        <th>RIDER</th>
+                        <th>TEAM</th>
+                        <th>BIKE</th>
+                        <th>POINTS</th>
+                        <th>GAP</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr class="leader-row">
+                        <td>01</td>
+                        <td><strong>#93 Marc Marquez</strong></td>
+                        <td>Ducati Lenovo Team</td>
+                        <td>Ducati</td>
+                        <td class="points-cell">431</td>
+                        <td>—</td>
+                    </tr>
+
+                    <tr>
+                        <td>02</td>
+                        <td><strong>#89 Jorge Martin</strong></td>
+                        <td>Aprilia Racing</td>
+                        <td>Aprilia</td>
+                        <td class="points-cell">371</td>
+                        <td>-60</td>
+                    </tr>
+
+                    <tr>
+                        <td>03</td>
+                        <td><strong>#72 Marco Bezzecchi</strong></td>
+                        <td>Aprilia Racing</td>
+                        <td>Aprilia</td>
+                        <td class="points-cell">357</td>
+                        <td>-74</td>
+                    </tr>
+
+                    <tr>
+                        <td>04</td>
+                        <td><strong>#37 Pedro Acosta</strong></td>
+                        <td>Red Bull KTM Factory Racing</td>
+                        <td>KTM</td>
+                        <td class="points-cell">309</td>
+                        <td>-122</td>
+                    </tr>
+
+                    <tr>
+                        <td>05</td>
+                        <td><strong>#79 Ai Ogura</strong></td>
+                        <td>SuperFile Trackhouse MotoGP Team</td>
+                        <td>Aprilia</td>
+                        <td class="points-cell">294</td>
+                        <td>-137</td>
+                    </tr>
+
+                    <tr>
+                        <td>06</td>
+                        <td><strong>#49 Fabio Di Giannantonio</strong></td>
+                        <td>Pertamina Enduro VR46 Racing Team</td>
+                        <td>Ducati</td>
+                        <td class="points-cell">282</td>
+                        <td>-149</td>
+                    </tr>
+
+                    <tr>
+                        <td>07</td>
+                        <td><strong>#25 Raul Fernandez</strong></td>
+                        <td>SuperFile Trackhouse MotoGP Team</td>
+                        <td>Aprilia</td>
+                        <td class="points-cell">258</td>
+                        <td>-173</td>
+                    </tr>
+
+                    <tr>
+                        <td>08</td>
+                        <td><strong>#73 Alex Marquez</strong></td>
+                        <td>BK8 Gresini Racing MotoGP</td>
+                        <td>Ducati</td>
+                        <td class="points-cell">197</td>
+                        <td>-234</td>
+                    </tr>
+
+                    <tr>
+                        <td>09</td>
+                        <td><strong>#63 Francesco Bagnaia</strong></td>
+                        <td>Ducati Lenovo Team</td>
+                        <td>Ducati</td>
+                        <td class="points-cell">173</td>
+                        <td>-258</td>
+                    </tr>
+
+                    <tr>
+                        <td>10</td>
+                        <td><strong>#23 Enea Bastianini</strong></td>
+                        <td>Red Bull KTM Tech3</td>
+                        <td>KTM</td>
+                        <td class="points-cell">147</td>
+                        <td>-284</td>
+                    </tr>
+
+                    <tr>
+                        <td>11</td>
+                        <td><strong>#54 Fermin Aldeguer</strong></td>
+                        <td>BK8 Gresini Racing MotoGP</td>
+                        <td>Ducati</td>
+                        <td class="points-cell">129</td>
+                        <td>-302</td>
+                    </tr>
+
+                    <tr>
+                        <td>12</td>
+                        <td><strong>#33 Brad Binder</strong></td>
+                        <td>Red Bull KTM Factory Racing</td>
+                        <td>KTM</td>
+                        <td class="points-cell">118</td>
+                        <td>-313</td>
+                    </tr>
+
+                    <tr>
+                        <td>13</td>
+                        <td><strong>#10 Luca Marini</strong></td>
+                        <td>Honda HRC Castrol</td>
+                        <td>Honda</td>
+                        <td class="points-cell">117</td>
+                        <td>-314</td>
+                    </tr>
+
+                    <tr>
+                        <td>14</td>
+                        <td><strong>#20 Fabio Quartararo</strong></td>
+                        <td>Monster Energy Yamaha MotoGP Team</td>
+                        <td>Yamaha</td>
+                        <td class="points-cell">79</td>
+                        <td>-352</td>
+                    </tr>
+
+                    <tr>
+                        <td>15</td>
+                        <td><strong>#11 Diogo Moreira</strong></td>
+                        <td>Pro Honda LCR</td>
+                        <td>Honda</td>
+                        <td class="points-cell">78</td>
+                        <td>-353</td>
+                    </tr>
+
+                    <tr>
+                        <td>16</td>
+                        <td><strong>#21 Franco Morbidelli</strong></td>
+                        <td>Pertamina Enduro VR46 Racing Team</td>
+                        <td>Ducati</td>
+                        <td class="points-cell">70</td>
+                        <td>-361</td>
+                    </tr>
+
+                    <tr>
+                        <td>17</td>
+                        <td><strong>#5 Johann Zarco</strong></td>
+                        <td>Castrol Honda LCR</td>
+                        <td>Honda</td>
+                        <td class="points-cell">63</td>
+                        <td>-368</td>
+                    </tr>
+
+                    <tr>
+                        <td>18</td>
+                        <td><strong>#36 Joan Mir</strong></td>
+                        <td>Honda HRC Castrol</td>
+                        <td>Honda</td>
+                        <td class="points-cell">33</td>
+                        <td>-398</td>
+                    </tr>
+
+                    <tr>
+                        <td>19</td>
+                        <td><strong>#43 Jack Miller</strong></td>
+                        <td>Prima Pramac Yamaha MotoGP</td>
+                        <td>Yamaha</td>
+                        <td class="points-cell">31</td>
+                        <td>-400</td>
+                    </tr>
+
+                    <tr>
+                        <td>20</td>
+                        <td><strong>#42 Alex Rins</strong></td>
+                        <td>Monster Energy Yamaha MotoGP Team</td>
+                        <td>Yamaha</td>
+                        <td class="points-cell">29</td>
+                        <td>-402</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <p class="standings-disclaimer">
+            Standings shown after the Qatar Grand Prix, 8 November 2026.
+            Results may change after subsequent race weekends.
+        </p>
+
+    </section>
+
+
+    <!-- POINTS SYSTEM -->
+    <section class="points-system-section">
+        <div class="points-system-content">
+            <p class="section-label">HOW IT WORKS</p>
+            <h2>THE POINTS <span>SYSTEM</span></h2>
+            <p>
+                Riders earn championship points based on their finishing
+                positions in Grand Prix races and MotoGP Sprint events.
+            </p>
+        </div>
+
+        <div class="points-grid">
+            <div><strong>25</strong><span>1ST PLACE</span></div>
+            <div><strong>20</strong><span>2ND PLACE</span></div>
+            <div><strong>16</strong><span>3RD PLACE</span></div>
+            <div><strong>13</strong><span>4TH PLACE</span></div>
+            <div><strong>11</strong><span>5TH PLACE</span></div>
+            <div><strong>12</strong><span>SPRINT WIN</span></div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="index.html" class="logo">MOTO<span>RUSH</span></a>
+
+            <p>
+                Built for the speed. Driven by passion.
+                Experience the world of MotoGP.
+            </p>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="copyright">
+                © 2026 MotoRush. Student project. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
